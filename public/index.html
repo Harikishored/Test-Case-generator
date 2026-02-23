@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Test Case Generator - Local Ollama</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="icon">🦙</span>
+                <h1>Local AI Test Case Generator</h1>
+            </div>
+            <p class="subtitle">Turn your user stories into structured test cases privately with Ollama.</p>
+        </header>
+
+        <main>
+            <div class="input-section card">
+                <div class="form-group">
+                    <label for="modelName">Ollama Model Name</label>
+                    <input type="text" id="modelName" placeholder="e.g., llama3, mistral, gemma (default: llama3)"
+                        autocomplete="on">
+                    <small class="helper-text">Ensure this model is pulled in your local Ollama instance (`ollama pull
+                        llama3`).</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="userStory">User Story / Feature Description <span class="required">*</span></label>
+                    <textarea id="userStory"
+                        placeholder="e.g., As a user, I want to be able to reset my password via email link..."></textarea>
+                </div>
+
+                <div class="actions">
+                    <button id="generateBtn" class="btn primary">
+                        <span class="btn-text">Generate Test Cases</span>
+                        <span class="loader hidden"></span>
+                    </button>
+                    <div id="errorMessage" class="error-message hidden"></div>
+                </div>
+            </div>
+
+            <div id="outputSection" class="output-section hidden">
+                <div class="output-header">
+                    <h2>Generated Test Cases</h2>
+                    <div class="output-actions">
+                        <button id="copyBtn" class="btn secondary sm">Copy JSON</button>
+                        <button id="downloadBtn" class="btn secondary sm">Download CSV</button>
+                    </div>
+                </div>
+
+                <div class="table-container card">
+                    <table id="testCaseTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Test Scenario</th>
+                                <th>Preconditions</th>
+                                <th>Test Steps</th>
+                                <th>Test Data</th>
+                                <th>Expected Result</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Local Ollama • Built with Antigravity</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

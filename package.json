@@ -1,0 +1,23 @@
+{
+  "name": "test-case-generator",
+  "version": "1.0.0",
+  "description": "A minimal web app to generate test cases from user stories using Local Ollama API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "node-fetch": "^3.3.2"
+  },
+  "keywords": [
+    "ollama",
+    "ai",
+    "test-case",
+    "generator"
+  ],
+  "author": "",
+  "license": "ISC"
+}
